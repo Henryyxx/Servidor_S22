@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Servidor personal | S22 Ultra</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      --page: #f3f6fb;
+      --surface: #ffffff;
+      --ink: #172033;
+      --muted: #5d6b80;
+      --line: #dce4ef;
+      --accent: #2158c5;
+      --accent-soft: #eaf1ff;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --page: #111827;
+        --surface: #1b2535;
+        --ink: #f1f5fb;
+        --muted: #b1bdce;
+        --line: #344155;
+        --accent: #a9c5ff;
+        --accent-soft: #253958;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--page);
+      color: var(--ink);
+    }
+
+    main {
+      width: calc(100% - 32px);
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 56px 0 32px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 650;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #27845c;
+    }
+
+    h1 {
+      margin: 18px 0 10px;
+      font-size: clamp(2rem, 7vw, 3.1rem);
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+    }
+
+    .intro {
+      max-width: 590px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    .service {
+      display: grid;
+      grid-template-columns: 46px 1fr 24px;
+      align-items: center;
+      gap: 16px;
+      min-height: 112px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      transition: border-color 140ms ease, transform 140ms ease;
+    }
+
+    .service:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .service:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .icon {
+      display: grid;
+      width: 46px;
+      height: 46px;
+      place-items: center;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    h2 {
+      margin: 0 0 5px;
+      font-size: 1.08rem;
+    }
+
+    .description {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+
+    .arrow {
+      color: var(--muted);
+      font-size: 1.2rem;
+      text-align: right;
+    }
+
+    footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+
+    @media (min-width: 620px) {
+      main { padding-top: 76px; }
+      .services { grid-template-columns: 1fr 1fr; }
+      .service { grid-template-columns: 42px 1fr; align-items: start; }
+      .icon { width: 42px; height: 42px; }
+      .arrow { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <nav style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px"><a href="https://100.82.177.72:8766/">Panel</a> · <a href="http://100.83.148.102:3000/" target="_blank" rel="noopener">Open WebUI (PC)</a> · <a href="https://100.82.177.72:8080/">Archivos</a></nav>
+    <div class="eyebrow"><span class="dot" aria-hidden="true"></span>Red privada · Tailscale</div>
+    <h1>Tu servidor personal</h1>
+    <p class="intro">Accesos rápidos a la administración del S22 Ultra y a tus archivos.</p>
+
+    <section class="services" aria-label="Servicios disponibles">
+      <a class="service" href="https://100.82.177.72:8766/">
+        <span class="icon" aria-hidden="true">⚙</span>
+        <span>
+          <h2>Control Center</h2>
+          <p class="description">Estado del servidor, archivos, respaldos y servicios.</p>
+        </span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <a class="service" href="http://100.83.148.102:3000/" target="_blank" rel="noopener">
+        <span class="icon" aria-hidden="true">✦</span>
+        <span>
+          <h2>Open WebUI (PC)</h2>
+          <p class="description">IA completa de la PC, con historial. Ollama llama3.2:3b en la Nitro 5. Se abre en una pestaña nueva.</p>
+        </span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <a class="service" href="https://100.82.177.72:8080/">
+        <span class="icon" aria-hidden="true">▤</span>
+        <span>
+          <h2>Mis archivos</h2>
+          <p class="description">Abre el almacenamiento compartido por WebDAV. Se solicitarán sus credenciales.</p>
+        </span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+    </section>
+
+    <footer>Disponible desde dispositivos conectados a tu red Tailscale.</footer>
+  </main>
+</body>
+</html>

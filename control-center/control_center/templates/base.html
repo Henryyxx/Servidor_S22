@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="csrf-token" content="{{ session.get('csrf_token', '') }}">
+  <title>{% block title %}CONTROL CENTER{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=nav3">
+</head>
+<body>
+  {% if session.get('username') %}
+  <nav class="site-nav" aria-label="Navegación principal">
+    <a href="{{ url_for('auth.dashboard') }}">Panel</a>
+    <a href="/site/">Site</a>
+    <a href="http://100.83.148.102:3000/" target="_blank" rel="noopener">Open WebUI (PC)</a>
+    <a href="{{ url_for('files.file_browser') }}">Archivos</a>
+    <a href="{{ url_for('scheduler.task_manager_page') }}">Tareas</a>
+    <a href="{{ url_for('auth.dashboard') }}#respaldos">Respaldos</a>
+  </nav>
+  {% endif %}
+  <main class="page-shell">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

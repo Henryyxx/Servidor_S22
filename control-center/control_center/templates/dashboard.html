@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Inicio · CONTROL CENTER{% endblock %}
+{% block content %}
+<header class="topbar">
+  <div><p class="eyebrow">PANEL PRIVADO</p><h1>CONTROL CENTER</h1></div>
+  <nav class="top-links" aria-label="Secciones">
+    <a class="active" href="{{ url_for('auth.dashboard') }}">Inicio</a>
+    <a href="/site/">Site</a>
+    <a href="http://100.83.148.102:3000/" target="_blank" rel="noopener">Open WebUI (PC)</a>
+    <a href="{{ url_for('files.file_browser') }}">Archivos</a>
+    <a href="{{ url_for('scheduler.task_manager_page') }}">Tareas</a>
+    <a href="{{ url_for('auth.dashboard') }}#respaldos">Respaldos</a>
+  </nav>
+  <form method="post" action="{{ url_for('auth.logout') }}">
+    <input type="hidden" name="csrf_token" value="{{ session['csrf_token'] }}">
+    <button class="button-secondary" type="submit">Cerrar sesión</button>
+  </form>
+</header>
+<p class="muted greeting">Hola, {{ username }}. Estado de solo lectura. Actualización automática cada 30 segundos.</p>
+<p id="status-message" class="notice" role="status">Consultando el servidor…</p>
+<p id="panel-warning" class="notice error" role="alert" hidden></p>
+<p class="refresh-meta">Última consulta: <span id="updated-at">—</span></p>
+
+<section class="dashboard-grid" aria-label="Estado del servidor">
+  <article class="metric-card"><p class="eyebrow">DISPOSITIVO</p><h2 id="device-uptime">—</h2><p class="muted">Tiempo activo de Android</p></article>
+  <article class="metric-card"><p class="eyebrow">APLICACIÓN</p><h2 id="app-uptime">—</h2><p class="muted">Tiempo activo de Control Center</p></article>
+  <article class="metric-card"><p class="eyebrow">MEMORIA</p><h2 id="memory-value">—</h2><p id="memory-detail" class="muted">Esperando datos</p><progress id="memory-meter" class="meter-progress" max="100" value="0"></progress></article>
+  <article class="metric-card"><p class="eyebrow">TEMPERATURA</p><h2 id="temperature-value">—</h2><p id="temperature-detail" class="muted">Sensor máximo del dispositivo</p></article>
+  <article class="metric-card"><p class="eyebrow">CARGA</p><h2 id="load-value">—</h2><p id="load-detail" class="muted">Carga media 1 / 5 / 15 min</p></article>
+</section>
+
+<section class="section-block">
+  <div class="section-heading"><div><p class="eyebrow">ALMACENAMIENTO</p><h2>Espacio disponible</h2></div></div>
+  <div id="storage-cards" class="dashboard-grid"></div>
+</section>
+
+<section class="section-block">
+  <div class="section-heading"><div><p class="eyebrow">SERVICIOS</p><h2>Estado actual</h2></div></div>
+  <div id="service-cards" class="dashboard-grid"></div>
+</section>
+
+<section class="section-block dashboard-grid secondary-grid">
+  <article class="metric-card" id="respaldos">
+    <p class="eyebrow">RESPALDO</p><h2 id="backup-state">—</h2>
+    <p id="backup-detail" class="muted">Consultando registro</p>
+    <button id="run-backup" type="button" class="action-button">Ejecutar respaldo ahora</button>
+    <p id="backup-action-message" class="muted" role="status"></p>
+    <div class="backup-history-group"><h3>Historial del script</h3><div id="backup-log-history" class="task-list"></div></div>
+    <div class="backup-history-group"><h3>Ejecuciones desde el panel</h3><div id="backup-manual-history" class="task-list"></div></div>
+  </article>
+  <article class="metric-card task-card">
+    <p class="eyebrow">TAREAS PROGRAMADAS</p><h2>Crontab</h2>
+    <p id="cron-source" class="muted">Consultando configuración</p>
+    <div id="cron-tasks" class="task-list"></div>
+  </article>
+</section>
+<p class="footnote">SSH y cron permanecen en modo de consulta. El botón de respaldo ejecuta únicamente el script autorizado.</p>
+<script src="{{ url_for('static', filename='dashboard.js') }}?v=sysmon2" defer></script>
+{% endblock %}

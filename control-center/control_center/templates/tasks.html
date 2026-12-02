@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Tareas · CONTROL CENTER{% endblock %}
+{% block content %}
+<header class="topbar">
+  <div><p class="eyebrow">PANEL PRIVADO</p><h1>CONTROL CENTER</h1></div>
+  <nav class="top-links" aria-label="Secciones">
+    <a href="{{ url_for('auth.dashboard') }}">Inicio</a>
+    <a href="/site/">Site</a>
+    <a href="{{ url_for('files.file_browser') }}">Archivos</a>
+    <a class="active" href="{{ url_for('scheduler.task_manager_page') }}">Tareas</a>
+    <a href="{{ url_for('auth.dashboard') }}#respaldos">Respaldos</a>
+  </nav>
+  <form method="post" action="{{ url_for('auth.logout') }}">
+    <input type="hidden" name="csrf_token" value="{{ session['csrf_token'] }}">
+    <button class="button-secondary" type="submit">Cerrar sesión</button>
+  </form>
+</header>
+
+<section class="section-block">
+  <div class="section-heading"><div><p class="eyebrow">SERVICIO CRON</p><h2>Programador de tareas</h2></div></div>
+  <article class="metric-card service-control-card">
+    <div><h3 id="crond-state">Consultando…</h3><p id="service-message" class="muted">Control limitado a crond. SSH permanece solo en consulta.</p></div>
+    <div class="service-buttons">
+      <button id="start-cron" type="button" disabled>Iniciar cron</button>
+      <button id="stop-cron" type="button" class="button-secondary" disabled>Detener cron</button>
+    </div>
+  </article>
+</section>
+
+<section class="section-block">
+  <div class="section-heading"><div><p class="eyebrow">TAREA PERMITIDA</p><h2>Programar un respaldo</h2></div></div>
+  <article class="metric-card">
+    <p class="muted">Solo se agrega el respaldo existente. Las entradas del crontab que no administra el panel se conservan y no se pueden borrar desde aquí.</p>
+    <form id="task-form" class="task-form">
+      <div class="task-field"><label for="frequency">Frecuencia</label>
+        <select id="frequency" name="frequency"><option value="daily">Cada día</option><option value="weekly">Cada semana</option></select>
+      </div>
+      <div class="task-field"><label for="weekday">Día</label>
+        <select id="weekday" name="weekday">
+          <option value="1">Lunes</option><option value="2">Martes</option><option value="3">Miércoles</option>
+          <option value="4">Jueves</option><option value="5">Viernes</option><option value="6">Sábado</option><option value="0">Domingo</option>
+        </select>
+      </div>
+      <div class="task-field"><label for="task-time">Hora local del teléfono</label>
+        <input id="task-time" name="task_time" type="time" value="00:00" step="60" required>
+      </div>
+      <button type="submit">Agregar tarea</button>
+    </form>
+    <p id="task-message" class="notice" role="status" hidden></p>
+  </article>
+</section>
+
+<section class="section-block">
+  <div class="section-heading"><div><p class="eyebrow">CRONTAB ACTUAL</p><h2>Tareas detectadas</h2></div></div>
+  <p id="crontab-message" class="muted">Leyendo la configuración existente…</p>
+  <div id="task-list" class="task-list"></div>
+</section>
+<p class="footnote">Antes de cada cambio del crontab, el panel guarda una copia privada en control-center-data/crontab-backups. Las tareas existentes sin marca del panel nunca se modifican ni eliminan.</p>
+<script src="{{ url_for('static', filename='tasks.js') }}?v=nav3" defer></script>
+{% endblock %}

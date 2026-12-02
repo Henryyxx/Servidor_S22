@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Archivos · CONTROL CENTER{% endblock %}
+{% block content %}
+<header class="topbar">
+  <div><p class="eyebrow">PANEL PRIVADO</p><h1>CONTROL CENTER</h1></div>
+  <nav class="top-links" aria-label="Secciones">
+    <a href="{{ url_for('auth.dashboard') }}">Inicio</a>
+    <a href="/site/">Site</a>
+    <a class="active" href="{{ url_for('files.file_browser') }}">Archivos</a>
+    <a href="{{ url_for('scheduler.task_manager_page') }}">Tareas</a>
+    <a href="{{ url_for('auth.dashboard') }}#respaldos">Respaldos</a>
+  </nav>
+  <form method="post" action="{{ url_for('auth.logout') }}">
+    <input type="hidden" name="csrf_token" value="{{ session['csrf_token'] }}">
+    <button class="button-secondary" type="submit">Cerrar sesión</button>
+  </form>
+</header>
+<div class="file-toolbar">
+  <div>
+    <p class="eyebrow">EXPLORADOR RESTRINGIDO</p>
+    <h2 id="current-location">Cargando…</h2>
+    <p id="file-message" class="muted" role="status">Solo puedes acceder a las dos carpetas autorizadas.</p>
+  </div>
+  <div class="file-actions">
+    <label class="root-label" for="root-select">Ubicación</label>
+    <select id="root-select">
+      <option value="server">Servidor privado</option>
+      <option value="shared">Almacenamiento compartido</option>
+    </select>
+    <button id="new-folder" type="button">Nueva carpeta</button>
+    <label class="upload-button" for="upload-input">Subir archivo</label>
+    <input id="upload-input" type="file" hidden>
+  </div>
+</div>
+<div class="breadcrumb-row">
+  <button id="go-up" class="button-secondary" type="button" disabled>Subir un nivel</button>
+  <span id="current-path" class="muted">/</span>
+</div>
+<p id="file-alert" class="notice" role="status" hidden></p>
+<div class="table-wrap">
+  <table class="file-table">
+    <thead><tr><th>Nombre</th><th>Tipo</th><th>Tamaño</th><th>Modificado</th><th>Acciones</th></tr></thead>
+    <tbody id="file-rows"><tr><td colspan="5" class="muted">Cargando archivos…</td></tr></tbody>
+  </table>
+</div>
+<p class="footnote">Los enlaces simbólicos quedan bloqueados. Solo se pueden eliminar carpetas vacías; el panel nunca borra carpetas recursivamente.</p>
+<script src="{{ url_for('static', filename='files.js') }}?v=nav3" defer></script>
+{% endblock %}
