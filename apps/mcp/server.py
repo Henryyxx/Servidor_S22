@@ -72,7 +72,7 @@ LEGACY_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26"]
 SUPPORTED_VERSIONS = MODERN_VERSIONS + LEGACY_VERSIONS
 META_VERSION = "io.modelcontextprotocol/protocolVersion"
 META_SERVER_INFO = "io.modelcontextprotocol/serverInfo"
-SERVER_INFO = {"name": "s22-servidor", "title": "Servidor S22", "version": "1.2.0"}
+SERVER_INFO = {"name": "s22-servidor", "title": "Servidor S22", "version": "1.2.1"}
 INSTRUCTIONS = (
     "Servidor personal S22 (Termux). Herramientas de consulta: estado de servicios y "
     "recursos, respaldo y estado de la PC nitro5. Nuevas capacidades: gestión de archivos, "
@@ -784,16 +784,18 @@ def tool_reiniciar_openwebui(args):
         _pc_run("exec", ["taskkill", "/f", "/pid", str(pid)])
     except ToolError as e:
         raise ToolError(f"No se pudo detener el proceso Open WebUI: {e}")
-    # Paso 3: lanzar de nuevo
+    # Paso 3: lanzar de nuevo con la tarea programada (un Start-Process desde
+    # la sesión SSH muere al cerrarla y además no llevaba --port 3000 ni el
+    # entorno del lanzador; verificado en vivo el 2026-12-06).
     try:
-        _pc_run("exec", ["Start-Process", "open-webui", "-ArgumentList", "'serve'", "-WindowStyle", "Hidden"])
+        _pc_run("exec", ["schtasks", "/run", "/tn", "OpenWebUIServe"])
     except ToolError as e:
         raise ToolError(f"No se pudo reiniciar Open WebUI: {e}")
-    # Paso 4: verificar (Open WebUI tarda en arrancar: hasta ~60 s)
-    output = _pc_wait_http("http://localhost:3000", 6, 10)
+    # Paso 4: verificar (Open WebUI tarda en arrancar: hasta ~120 s)
+    output = _pc_wait_http("http://localhost:3000", 12, 10)
     if output is None:
         raise ToolError("Open WebUI no respondió después del reinicio (puede seguir arrancando).")
-    return {"step1": f"proceso PID {pid} detenido", "step2": "reiniciado con Start-Process", "step3": "verificación exitosa", "output": output[:500]}
+    return {"step1": f"proceso PID {pid} detenido", "step2": "tarea OpenWebUIServe reiniciada", "step3": "verificación exitosa", "output": output[:500]}
 
 
 def tool_ver_procesos(args):
