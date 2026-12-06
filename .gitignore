@@ -1,0 +1,15 @@
+# Datos, secretos y respaldos: nunca al repo
+control-center-data/
+backups/
+backup-*/
+_quitado/
+entradas/
+
+# Artefactos y temporales
+__pycache__/
+*.pyc
+.venv/
+*.zip
+*.tar.gz
+*.log
+*.bak*
